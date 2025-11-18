@@ -1,0 +1,34 @@
+// Description des données brutes de tâches à réaliser
+
+TachesChantier = {
+//  Code   Description					  Durée		Précédences
+	<"A", "Commande/Livraison cablage",    3, 		{}>,
+	<"B", "Pose cablage",                  8, 		{"A","I"}>,
+	<"C", "Inspection cablage",            1, 		{"B"}>,
+	<"D", "Commande/Livraison plomberie",  3, 		{}>,
+	<"E", "Travaux plomberie exterieure",  2, 		{"H","D"}>,
+	<"F", "Travaux plomberie interieure",  7, 		{"E","I"}>,
+	<"G", "Terrassement",                  1, 		{}>,
+	<"H", "Fondations",                    3, 		{"G"}>,
+	// la tache I ne peut pas commencer que après 10 jours de la creation des fondations
+	<"I", "Construction ossature",         5, 		{"Z"}>,
+	<"J", "Commande/Livraison briques",    6, 		{}>,
+	<"K", "Cloisons",                      8, 		{"I","J"}>,
+	<"L", "Commande/Livraison tuiles",     14,		{}>,
+	<"M", "Charpente",                     5, 		{"I"}>,
+	<"N", "Couverture",                    6, 		{"M","L"}>,
+	<"O", "Revetement interieur",          3, 		{"F","M","C"}>,
+	<"P", "Amenagement interieur",         3, 		{"N","O"}>,
+	<"Q", "Inspection generale",           2, 		{"P","S"}>,
+	<"R", "Nettoyage exterieur",           1, 		{"N","K","O"}>,
+	<"S", "Amenagement exterieur",         3, 		{"R"}>,
+	// Z est la tache d'attente de 10 jours entre les fondations et Construction d'ossature
+	<"Z", "Attente",                      10, 		{"H"}>
+};
+
+// La liste des taches incompatibles
+taches_incomp = {
+	// Charpente et Cloisons ne sont pas compatible
+	// M et K ne peut pas commencer dans le meme temps
+	<"M","K">
+};
